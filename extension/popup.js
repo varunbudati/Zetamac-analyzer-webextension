@@ -4,16 +4,47 @@ document.addEventListener('DOMContentLoaded', () => {
   const vaultPathInput = document.getElementById('vaultPath');
   const subfolderInput = document.getElementById('subfolder');
   const autoDownloadToggle = document.getElementById('autoDownload');
+  const skipAbandonedToggle = document.getElementById('skipAbandoned');
   const saveBtn = document.getElementById('save');
   const methodIndicator = document.getElementById('methodIndicator');
 
+  // Last run summary — populated by content.js when a game finishes
+  chrome.storage.local.get({ lastSession: null }, (items) => {
+    const s = items.lastSession;
+    if (!s) return;
+    const ms = (v) => (v == null ? '—' : (v / 1000).toFixed(2) + 's');
+    document.getElementById('lrScore').textContent = s.score;
+    document.getElementById('lrMedian').textContent = ms(s.medianMs);
+    document.getElementById('lrThink').textContent = ms(s.thinkMs);
+    document.getElementById('lrType').textContent = ms(s.typeMs);
+    document.getElementById('lrWhen').textContent = relativeTime(new Date(s.when));
+    if (s.slowest && s.slowest.length) {
+      document.getElementById('lrSlow').innerHTML =
+        'Slowest: ' +
+        s.slowest
+          .map((p) => '<b>' + p.problem + '</b> ' + (p.ms / 1000).toFixed(1) + 's')
+          .join(' · ');
+    }
+    document.getElementById('lastRun').hidden = false;
+  });
+
+  function relativeTime(then) {
+    const mins = Math.round((Date.now() - then.getTime()) / 60000);
+    if (mins < 1) return 'just now';
+    if (mins < 60) return mins + 'm ago';
+    const hrs = Math.round(mins / 60);
+    if (hrs < 24) return hrs + 'h ago';
+    return Math.round(hrs / 24) + 'd ago';
+  }
+
   // Load saved settings
   chrome.storage.sync.get(
-    { vaultPath: '', subfolder: 'Zetamac', autoDownload: true },
+    { vaultPath: '', subfolder: 'Zetamac', autoDownload: true, skipAbandoned: true },
     (items) => {
       vaultPathInput.value = items.vaultPath || '';
       subfolderInput.value = items.subfolder || '';
       autoDownloadToggle.checked = items.autoDownload !== false;
+      skipAbandonedToggle.checked = items.skipAbandoned !== false;
       updateMethodIndicator(items.vaultPath);
     }
   );
@@ -24,6 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
       vaultPath: vaultPathInput.value.trim(),
       subfolder: subfolderInput.value.trim(),
       autoDownload: autoDownloadToggle.checked,
+      skipAbandoned: skipAbandonedToggle.checked,
     };
 
     chrome.storage.sync.set(settings, () => {

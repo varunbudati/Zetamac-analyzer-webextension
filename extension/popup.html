@@ -334,6 +334,71 @@
       color: #f59e0b;
     }
 
+    /* ── Last run ── */
+    .lastrun {
+      background: linear-gradient(135deg, rgba(124, 58, 237, .12), rgba(56, 189, 248, .08));
+      border: 1px solid #2a2a3d;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .lastrun-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+
+    .lastrun-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #a78bfa;
+    }
+
+    .lastrun-when {
+      font-size: 10px;
+      color: #6b6b88;
+    }
+
+    .lastrun-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .lr-stat b {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      color: #f4f4ff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lr-stat small {
+      font-size: 9px;
+      color: #6b6b88;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .lastrun-slow {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #24243a;
+      font-size: 10.5px;
+      color: #8b8ba3;
+      line-height: 1.7;
+    }
+
+    .lastrun-slow b {
+      color: #e4e4ef;
+      font-family: ui-monospace, Menlo, monospace;
+    }
+
     /* ── Footer ── */
     .footer {
       margin-top: 16px;
@@ -367,6 +432,21 @@
         <h1>Zetamac → Obsidian</h1>
         <p>Auto-export your practice sessions</p>
       </div>
+    </div>
+
+    <!-- Last run summary -->
+    <div class="lastrun" id="lastRun" hidden>
+      <div class="lastrun-head">
+        <span class="lastrun-title">Last run</span>
+        <span class="lastrun-when" id="lrWhen"></span>
+      </div>
+      <div class="lastrun-stats">
+        <div class="lr-stat"><b id="lrScore">—</b><small>solved</small></div>
+        <div class="lr-stat"><b id="lrMedian">—</b><small>median</small></div>
+        <div class="lr-stat"><b id="lrThink">—</b><small>think</small></div>
+        <div class="lr-stat"><b id="lrType">—</b><small>type</small></div>
+      </div>
+      <div class="lastrun-slow" id="lrSlow"></div>
     </div>
 
     <!-- Vault Path (primary) -->
@@ -422,6 +502,20 @@
         </div>
         <label class="toggle">
           <input type="checkbox" id="autoDownload" checked />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Skip abandoned runs -->
+    <div class="card">
+      <div class="toggle-row">
+        <div class="toggle-label">
+          Skip abandoned runs
+          <small>Don't log accidental starts</small>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="skipAbandoned" checked />
           <span class="toggle-slider"></span>
         </label>
       </div>

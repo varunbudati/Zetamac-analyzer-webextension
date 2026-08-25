@@ -1,8 +1,8 @@
 {
   "name": "Zetamac → Obsidian",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "manifest_version": 3,
-  "description": "Automatically export Zetamac game results as Obsidian-flavored markdown notes with per-question analysis.",
+  "description": "Exports Zetamac runs to Obsidian with per-question think/type timing, and analyses where your time actually goes.",
   "icons": {
     "48": "icon48.png",
     "128": "icon128.png"
@@ -18,13 +18,13 @@
     {
       "matches": ["https://arithmetic.zetamac.com/*"],
       "js": ["interceptor.js"],
-      "run_at": "document_idle",
+      "run_at": "document_start",
       "world": "MAIN"
     },
     {
       "matches": ["https://arithmetic.zetamac.com/*"],
       "js": ["content.js"],
-      "run_at": "document_idle"
+      "run_at": "document_start"
     }
   ],
   "permissions": [

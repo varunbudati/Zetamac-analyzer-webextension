@@ -73,7 +73,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   if (message.type === 'GET_SETTINGS') {
     chrome.storage.sync.get(
-      { subfolder: 'Zetamac', autoDownload: true, vaultPath: '' },
+      { subfolder: 'Zetamac', autoDownload: true, vaultPath: '', skipAbandoned: true },
       (items) => {
         sendResponse(items);
       }
