@@ -19,11 +19,15 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('lrType').textContent = ms(s.typeMs);
     document.getElementById('lrWhen').textContent = relativeTime(new Date(s.when));
     if (s.slowest && s.slowest.length) {
-      document.getElementById('lrSlow').innerHTML =
-        'Slowest: ' +
-        s.slowest
-          .map((p) => '<b>' + p.problem + '</b> ' + (p.ms / 1000).toFixed(1) + 's')
-          .join(' · ');
+      const slow = document.getElementById('lrSlow');
+      slow.textContent = 'Slowest: ';
+      s.slowest.forEach((p, i) => {
+        if (i > 0) slow.appendChild(document.createTextNode(' · '));
+        const b = document.createElement('b');
+        b.textContent = p.problem;
+        slow.appendChild(b);
+        slow.appendChild(document.createTextNode(' ' + (p.ms / 1000).toFixed(1) + 's'));
+      });
     }
     document.getElementById('lastRun').hidden = false;
   });
