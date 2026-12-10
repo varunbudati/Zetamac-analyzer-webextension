@@ -154,6 +154,17 @@ page, so runs played on different settings stay distinguishable.
 
 ---
 
+## Running tests
+
+```bash
+pip install pytest
+python -m pytest
+```
+
+The tests use small synthetic notes in `tests/fixtures/`, not your vault.
+
+---
+
 ## Credits
 
 Built on [theriley106/zetamac-analyzer](https://github.com/theriley106/zetamac-analyzer),
