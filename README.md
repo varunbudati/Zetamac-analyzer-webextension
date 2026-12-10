@@ -157,5 +157,5 @@ page, so runs played on different settings stay distinguishable.
 ## Credits
 
 Built on [theriley106/zetamac-analyzer](https://github.com/theriley106/zetamac-analyzer),
-extended from HTTP/Lambda export to local Obsidian integration, per-question keystroke
+extended from its HTTP/Lambda export to local Obsidian integration, per-question keystroke
 timing, and personal-baseline analysis.
