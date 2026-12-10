@@ -16,6 +16,17 @@ import zetamac_insights as zi
 
 OUTPUT_HTML_NAME = "zetamac_progression.html"
 
+# Chart.js 4.4.1 (MIT, licence in vendor/LICENSE-chartjs.md) is inlined so the
+# dashboard is a single file that works offline.
+CHARTJS_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "vendor", "chart.umd.min.js"
+)
+
+
+def _read_chartjs():
+    with io.open(CHARTJS_PATH, "r", encoding="utf-8") as f:
+        return f.read()
+
 
 def _light_session(s):
     out = {
@@ -204,6 +215,7 @@ def generate_dashboard(sessions, output_path):
     html = TEMPLATE.replace(
         "/*__PAYLOAD__*/null", json.dumps(payload, separators=(",", ":"))
     )
+    html = html.replace("/*__CHARTJS__*/", _read_chartjs(), 1)
     os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
     with io.open(output_path, "w", encoding="utf-8") as f:
         f.write(html)
@@ -219,7 +231,7 @@ TEMPLATE = r"""<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>/*__CHARTJS__*/</script>
 <style>
 :root{
   --bg:#08080d; --panel:#101018; --panel-2:#15151f; --line:#23232f;
