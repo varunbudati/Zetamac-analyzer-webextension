@@ -75,7 +75,9 @@ Write-Host "`n[+] Registry entry created at:" -ForegroundColor Cyan
 Write-Host "    $regPath" -ForegroundColor White
 
 Write-Host "`n[+] Default vault path:" -ForegroundColor Cyan
-Write-Host "    C:\Users\varun\OneDrive\Documents\Obsidian Vault\Me\Daily logs\Zetamac" -ForegroundColor White
+$repoRoot = Split-Path -Parent $scriptDir
+$vaultPath = & $pythonExe -c "import sys; sys.path.insert(0, sys.argv[1]); import zetamac_core; print(zetamac_core.DEFAULT_VAULT_PATH)" $repoRoot
+Write-Host "    $vaultPath" -ForegroundColor White
 
 Write-Host "`n" -NoNewline
 Write-Host "=== Installation complete! ===" -ForegroundColor Green

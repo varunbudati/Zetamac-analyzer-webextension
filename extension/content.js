@@ -12,6 +12,9 @@
 (function () {
   'use strict';
 
+  // Obsidian link appended to every note. Change it to your own note, or set it to '' to omit.
+  const NOTE_BACKLINK = '[[Quant Prep]]';
+
   // ── 1. Keystroke capture ────────────────────────────────────────────────
   // Capture phase on document, so we see the value before Zetamac's own input
   // handler consumes it and swaps in the next problem.
@@ -122,7 +125,10 @@
 
     const config = readGameConfig();
     const problems = enrich(e.data.problemLog);
-    console.log('[Zetamac→Obsidian] Game ended.', problems.length, 'problems,', keyStream.length, 'keystrokes');
+    const keystrokeCount = keyStream.length;
+    // Start the next game with a clean stream so back-to-back games keep their timing.
+    keyStream.length = 0;
+    console.log('[Zetamac→Obsidian] Game ended.', problems.length, 'problems,', keystrokeCount, 'keystrokes');
 
     let settings;
     try {
@@ -413,7 +419,7 @@
     L.push('');
     L.push('Run `python analyze.py --last` or open the dashboard for the full breakdown against your history.');
     L.push('');
-    L.push('[[Quant Prep]]');
+    if (NOTE_BACKLINK) L.push(NOTE_BACKLINK);
     L.push('');
     return L.join('\n');
   }

@@ -154,8 +154,19 @@ page, so runs played on different settings stay distinguishable.
 
 ---
 
+## Running tests
+
+```bash
+pip install pytest
+python -m pytest
+```
+
+The tests use small synthetic notes in `tests/fixtures/`, not your vault.
+
+---
+
 ## Credits
 
 Built on [theriley106/zetamac-analyzer](https://github.com/theriley106/zetamac-analyzer),
-extended from HTTP/Lambda export to local Obsidian integration, per-question keystroke
+extended from its HTTP/Lambda export to local Obsidian integration, per-question keystroke
 timing, and personal-baseline analysis.
