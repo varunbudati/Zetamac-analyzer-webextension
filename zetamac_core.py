@@ -13,7 +13,8 @@ import sys
 import math
 from datetime import datetime
 
-DEFAULT_VAULT_PATH = r"C:\Users\varun\OneDrive\Documents\Obsidian\Me\DailyLogs\Zetamac"
+# Override with the ZETAMAC_VAULT_DIR environment variable.
+DEFAULT_VAULT_PATH = os.environ.get("ZETAMAC_VAULT_DIR") or r"C:\Users\varun\OneDrive\Documents\Obsidian\Me\DailyLogs\Zetamac"
 
 OPS = ["addition", "subtraction", "multiplication", "division"]
 OP_EMOJI = {
